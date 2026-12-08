@@ -459,35 +459,94 @@ main{padding-top:calc(8px + env(safe-area-inset-top,0px))!important}
 /* Gym 6 component tokens. Legacy selectors remain in the original cascade to avoid visual regressions. */
 :root{--gym-space-1:4px;--gym-space-2:8px;--gym-space-3:12px;--gym-space-4:16px;--gym-control:48px;--gym-card:20px;--gym-field:12px;--gym-pill:999px;--g56-unit:var(--gym-space-1);--g56-gap:var(--gym-space-2);--g56-stack:var(--gym-space-3);--g56-control:var(--gym-control);--g56-radius:var(--gym-field);--g56-surface:var(--gym-card);--g6-safe-top:max(env(safe-area-inset-top,0px),var(--g6-tg-top,0px));--g6-safe-bottom:max(env(safe-area-inset-bottom,0px),var(--g6-tg-bottom,0px));--g6-top-h:0px;--g6-dock-h:0px}
 [hidden],.g6-tab-hidden{display:none!important}main{padding-top:calc(8px + var(--g6-safe-top))!important;padding-bottom:calc(112px + var(--g6-safe-bottom))!important}#bnav{bottom:calc(8px + var(--g6-safe-bottom))!important}#g4-dialog{max-height:calc(100dvh - 24px - var(--g6-safe-top) - var(--g6-safe-bottom));overscroll-behavior:contain}button:focus-visible,input:focus-visible,select:focus-visible,textarea:focus-visible{outline:2px solid var(--teal);outline-offset:2px}button{touch-action:manipulation}input,select,textarea{min-width:0}textarea{display:block;width:100%;box-sizing:border-box;border:1px solid var(--line);background:var(--row);color:var(--ink);border-radius:var(--gym-field);padding:12px;font:inherit}
-.g6-week-kpi{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin:12px 0}.g6-week-kpi b{font-size:23px;display:block;line-height:1.2}.g6-week-kpi small,.g6-line small{font-size:12px;color:var(--muted)}.g6-line{display:flex;justify-content:space-between;gap:10px;align-items:center;margin-top:10px;font-size:13px;color:var(--muted)}.g6-line b{color:var(--ink);white-space:nowrap}.g6-link{border:0;background:transparent;color:var(--teal);font:600 13px system-ui;min-height:44px;padding:4px}.g6-accent{display:grid;gap:8px;margin-top:12px}.g6-menu{display:grid;gap:8px;margin:12px 0}.g6-menu button{min-height:48px;padding:10px 14px;border:0;background:var(--row);color:var(--ink);border-radius:var(--gym-field);text-align:left;font:600 14px system-ui}.g6-record-ex{background:var(--paper);padding:12px;border-radius:12px;margin:12px 0}.g6-editrow{display:grid;grid-template-columns:32px minmax(0,1fr) minmax(0,1fr) 48px;align-items:center;gap:8px;margin-top:8px}.g6-editrow input:not([type=checkbox]),#g6-recordform input[name=minutes]{width:100%;box-sizing:border-box;min-height:44px;background:var(--row);color:var(--ink);border:1px solid var(--line);border-radius:12px;padding:4px;text-align:center}.g6-editrow label{font-size:12px}.g6-segments{display:flex;gap:4px;padding:4px;background:var(--card);border-radius:999px;margin:12px 0}.g6-segments button{flex:1;min-width:0;min-height:44px;border:0;background:transparent;color:var(--muted);font:600 12px system-ui;border-radius:999px;padding:4px}.g6-segments button[aria-pressed=true]{background:var(--teal-soft);color:var(--teal)}.g6-chart{padding:10px 0;border-bottom:1px solid var(--line)}.g6-chart svg{display:block;width:100%;height:auto}.g6-chart strong{font-size:24px;color:var(--ink)}#g6-progress-tabs h2,#g6-profile-tabs h2,#g6-help h2{font-size:28px;margin:4px 0 12px}.g4-workout .g4-focused .g52-exmenu,.g4-workout .g4-focused .g52-repeat{display:none!important}.g4-workout .g4-focused details.ex>summary{display:flex;align-items:center;gap:8px}.g4-workout .g4-focused details.ex>summary .row{flex:1;min-width:0}.g4-workout #g5-nextpeek{margin-top:12px}.g4-workout .g4-focustop{position:fixed!important;top:var(--g6-safe-top)!important;padding:8px 12px!important;min-height:60px;box-sizing:border-box;gap:8px}.g4-workout .g4-focustop [data-g4=exit]{font-size:12px;padding:0 10px!important;min-height:44px}.g4-workout #g6-pause{min-width:44px;width:44px;height:44px;min-height:44px;flex:none;padding:0!important;background:var(--row);color:var(--ink)}.g4-workout main{padding-top:calc(var(--g6-safe-top) + max(72px,var(--g6-top-h)) + 8px)!important;padding-bottom:calc(var(--g6-safe-bottom) + max(92px,var(--g6-dock-h)) + 20px)!important}.g4-workout .g4-focusnav{bottom:calc(8px + var(--g6-safe-bottom))!important}.g4-workout #restbar{bottom:calc(var(--g6-safe-bottom) + 84px)!important;max-width:calc(100% - 24px);box-sizing:border-box}.g4-workout .g3-row,.g4-workout .g54-actions{scroll-margin-bottom:calc(var(--g6-safe-bottom) + max(96px,var(--g6-dock-h)) + 8px)}.g4-workout .g3-remaining{margin:0 0 12px!important;padding:10px 12px!important}.g4-workout .g3-remaining .g54-timehead{margin:0}.g4-workout .g4-focused .g3-progression{font-size:13px}.g6-menu button:active,.g3-btn:active{transform:scale(.98)}@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important;scroll-behavior:auto!important}}@media(max-width:350px){.g4-workout .g4-focustop [data-g4=exit]{font-size:11px;padding:0 8px!important}.g4-workout #g4-focuscount{font-size:10px}.g4-workout #g54-focusclock{font-size:11px}.g4-workout .g4-focused details.ex>summary .row{gap:6px}}
+.g6-week-kpi{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin:12px 0}.g6-week-kpi b{font-size:23px;display:block;line-height:1.2}.g6-week-kpi small,.g6-line small{font-size:12px;color:var(--muted)}.g6-line{display:flex;justify-content:space-between;gap:10px;align-items:center;margin-top:10px;font-size:13px;color:var(--muted)}.g6-line b{color:var(--ink);white-space:nowrap}.g6-link{border:0;background:transparent;color:var(--teal);font:600 13px system-ui;min-height:44px;padding:4px}.g6-accent{display:grid;gap:8px;margin-top:12px}.g6-menu{display:grid;gap:8px;margin:12px 0}.g6-menu button{min-height:48px;padding:10px 14px;border:0;background:var(--row);color:var(--ink);border-radius:var(--gym-field);text-align:left;font:600 14px system-ui}.g6-record-ex{background:var(--paper);padding:12px;border-radius:12px;margin:12px 0}.g6-editrow{display:grid;grid-template-columns:32px minmax(0,1fr) minmax(0,1fr) 48px;align-items:center;gap:8px;margin-top:8px}.g6-editrow input:not([type=checkbox]),#g6-recordform input[name=minutes]{width:100%;box-sizing:border-box;min-height:44px;background:var(--row);color:var(--ink);border:1px solid var(--line);border-radius:12px;padding:4px;text-align:center}.g6-editrow label{font-size:12px}.g6-segments{display:flex;gap:4px;padding:4px;background:var(--card);border-radius:999px;margin:12px 0}.g6-segments button{flex:1;min-width:0;min-height:44px;border:0;background:transparent;color:var(--muted);font:600 12px system-ui;border-radius:999px;padding:4px}.g6-segments button[aria-pressed=true]{background:var(--teal-soft);color:var(--teal)}.g6-chart{padding:10px 0;border-bottom:1px solid var(--line)}.g6-chart svg{display:block;width:100%;height:auto}.g6-chart strong{font-size:24px;color:var(--ink)}#g6-progress-tabs h2,#g6-profile-tabs h2,#g6-help h2{font-size:28px;margin:4px 0 12px}.g4-workout .g4-focused .g52-exmenu,.g4-workout .g4-focused .g52-repeat{display:none!important}.g4-workout .g4-focused details.ex>summary .row{flex:1;min-width:0}.g4-workout #g5-nextpeek{margin-top:12px}.g4-workout .g4-focustop{position:fixed!important;top:var(--g6-safe-top)!important;padding:8px 12px!important;min-height:60px;box-sizing:border-box;gap:8px}.g4-workout .g4-focustop [data-g4=exit]{font-size:12px;padding:0 10px!important;min-height:44px}.g4-workout #g6-pause{min-width:44px;width:44px;height:44px;min-height:44px;flex:none;padding:0!important;background:var(--row);color:var(--ink)}.g4-workout main{padding-top:calc(var(--g6-safe-top) + max(72px,var(--g6-top-h)) + 8px)!important;padding-bottom:calc(var(--g6-safe-bottom) + max(92px,var(--g6-dock-h)) + 20px)!important}.g4-workout .g4-focusnav{bottom:calc(8px + var(--g6-safe-bottom))!important}.g4-workout #restbar{bottom:calc(var(--g6-safe-bottom) + 84px)!important;max-width:calc(100% - 24px);box-sizing:border-box}.g4-workout .g3-row,.g4-workout .g54-actions{scroll-margin-bottom:calc(var(--g6-safe-bottom) + max(96px,var(--g6-dock-h)) + 8px)}.g4-workout .g3-remaining{margin:0 0 12px!important;padding:10px 12px!important}.g4-workout .g3-remaining .g54-timehead{margin:0}.g4-workout .g4-focused .g3-progression{font-size:13px}.g6-menu button:active,.g3-btn:active{transform:scale(.98)}@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important;scroll-behavior:auto!important}}@media(max-width:350px){.g4-workout .g4-focustop [data-g4=exit]{font-size:11px;padding:0 8px!important}.g4-workout #g4-focuscount{font-size:10px}.g4-workout #g54-focusclock{font-size:11px}.g4-workout .g4-focused details.ex>summary .row{gap:6px}}
 /* Compact top controls, single progress line, stable focus layout. */
 .g4-workout .g4-focustop{display:grid!important;grid-template-columns:minmax(0,1fr) auto 44px!important;grid-template-rows:auto 4px!important;align-items:center;gap:6px 8px!important;width:100%;left:0!important;right:0!important}.g4-workout .g4-focustop [data-g4=exit]{grid-column:1;grid-row:1;justify-self:start}.g4-workout .g54-focusstatus{grid-column:2;grid-row:1;min-width:0;white-space:nowrap}.g4-workout #g6-pause{grid-column:3;grid-row:1}.g4-workout #g5-focusprogress{grid-column:1/-1;grid-row:2;margin:0!important;width:100%;height:4px}.g4-workout .g4-active-panel .logbar{padding:0!important;margin:0 0 8px!important;min-height:0!important;background:transparent!important}.g4-workout .g3-remaining{background:var(--card);padding:8px 12px!important;margin:0 0 8px!important;min-height:0!important}.g4-workout .g3-remaining>small{display:none}.g4-workout .g3-remaining>span{font-size:12px}.g4-workout #g5-nextpeek{margin:0 0 8px!important;min-height:42px!important;padding:6px 10px!important}.g4-workout .g4-focused details.ex>summary{min-height:64px!important}.g4-workout .g3-progression{margin-bottom:8px!important;padding:8px 10px!important}.g4-workout .g4-focused .body{padding-top:8px!important}.g4-workout .g4-focused .g4-swap[hidden]{display:none!important}.g4-workout .g4-focusnav{z-index:40}.g4-workout #restbar{z-index:41}.g4-map svg{max-height:380px;overflow:visible}.g4-map .g4-silhouette{fill:var(--row);stroke:var(--muted);stroke-width:.5}.g4-map .g4-muscle-zone{stroke:var(--card);stroke-width:1;stroke-linejoin:round;cursor:pointer}.g4-map .g4-muscle-zone[aria-pressed=true],.g4-map .g4-muscle-zone:focus-visible{stroke:var(--teal);stroke-width:2;outline:none}.g4-map .g4-muscle-zone:hover{filter:brightness(1.2)}
-.g4-workout .g4-focused details.ex>summary .chev{
-  width:22px;
-  min-width:22px;
-  height:22px;
-  flex-basis:22px;
+#g5-nextpeek .g59-chevron{transform:rotate(-90deg)}
+.g4-workout #g6-pause{
+  display:grid;
+  place-items:center;
+  border-radius:50%;
+}
+#g6-pause svg{width:20px;height:20px;display:block}
+
+details.ex>summary:has(>.g6-ex-options){
+  display:grid;
+  grid-template-columns:minmax(0,1fr) 44px;
+  align-items:center;
+  gap:4px;
+  padding-inline-end:6px;
+  border:1px solid var(--line);
+  border-radius:var(--gym-field);
+  background:var(--card);
+}
+details.ex>summary:has(>.g6-ex-options)>.row{
+  min-width:0;
+  padding-inline-end:0!important;
+}
+details.ex>summary:has(>.g6-ex-options) .nm{overflow-wrap:anywhere}
+.g4-workout .g4-focused details.ex>summary:has(>.g6-ex-options){
+  border:0;
+  background:var(--card);
+}
+.g4-workout .g4-focused details.ex>summary:has(>.g6-ex-options) .main{
+  box-sizing:border-box;
+  padding:var(--gym-space-3);
+  border-radius:var(--gym-field);
+  background:var(--row);
+}
+.g4-workout .g4-focused details.ex>summary:has(>.g6-ex-options) .chip.sets{
+  background:var(--card);
+  color:var(--ink);
+  padding:4px 8px;
+  border-radius:var(--gym-pill);
+}
+details.ex>summary:has(>.g6-ex-options) .chev{
+  width:32px;
+  min-width:32px;
+  height:32px;
+  flex-basis:32px;
+  border-radius:50%;
+  background:var(--row);
+}
+details.ex>summary:has(>.g6-ex-options) .chev::before{
+  inset:8px!important;
+  width:16px;
+  height:16px;
 }
 .g6-ex-options{
   display:grid;
   place-items:center;
-  flex:0 0 44px;
   width:44px;
   height:44px;
   padding:0;
   border:0;
   border-radius:50%;
-  background:var(--row);
+  background:transparent;
   color:var(--muted);
 }
 .g6-ex-options::before{
   content:"";
-  width:3px;
-  height:3px;
+  grid-area:1/1;
+  width:32px;
+  height:32px;
+  border-radius:50%;
+  background:var(--row);
+}
+.g6-ex-options::after{
+  content:"";
+  grid-area:1/1;
+  z-index:0;
+  width:2.5px;
+  height:2.5px;
   border-radius:50%;
   background:currentColor;
-  box-shadow:-4px 0 currentColor,4px 0 currentColor;
+  box-shadow:-4.5px 0 currentColor,4.5px 0 currentColor;
 }
+.g6-ex-options:active::before,.g6-ex-options:focus-visible::before{
+  background:var(--teal-soft);
+}
+.g6-ex-options:active,.g6-ex-options:focus-visible{color:var(--teal)}
 
 .g6-unfinished{display:grid;gap:var(--gym-space-2)}
 .g6-unfinished small,.g6-sessions small{display:block;color:var(--muted);margin-top:4px}
@@ -510,20 +569,14 @@ main{padding-top:calc(8px + env(safe-area-inset-top,0px))!important}
 .g6-sessions article+article{border-top:1px solid var(--line)}
 
 #bnav button{
-  position:relative;
   transition:none;
+  border:0;
   background:transparent;
   color:var(--muted);
 }
-#bnav button[aria-current=true]{color:var(--teal)}
-#bnav button[aria-current=true]::after{
-  content:"";
-  position:absolute;
-  bottom:2px;
-  width:12px;
-  height:2px;
-  border-radius:var(--gym-pill);
-  background:currentColor;
+#bnav button[aria-current=true]{
+  background:var(--teal-soft);
+  color:var(--teal);
 }
 
 /* Keep rest controls and exercise navigation in a single bottom dock. */
@@ -1481,7 +1534,7 @@ function order5(p,s){let cards=workoutCards(p),o=s?.custom?.queue||[];return [..
 function persistFocus(p,c){let d=p.dataset.day,s=A.sess(d);s.custom={...s.custom,focus:key5(c)};write5('gym5-active',{day:d,date:ST.cur,name:key5(c),id:A.sid(d)});A.save(d)}
 const oldSetFocus=setFocus;setFocus=function(p,c){if(!p||!c)return;oldSetFocus(p,c);persistFocus(p,c);if(read5('gym5-awake',true)&&navigator.wakeLock&&document.visibilityState==='visible'&&!wake5)navigator.wakeLock.request('screen').then(w=>{wake5=w;w.addEventListener('release',()=>wake5=null)}).catch(()=>{});paintFocus()};
 const oldExitFocus=exitFocus;exitFocus=function(){oldExitFocus();$('#g5-queue')?.remove();$('#g5-nextpeek')?.remove();wake5?.release().catch(()=>{});wake5=null};
-const oldPaintFocus=paintFocus;paintFocus=function(){if(!focusPanel)return;let p=focusPanel,s=ST.sessions[A.sid(p.dataset.day)],cs=order5(p,s),c=cs.find(x=>key5(x)===focusName)||cs[0];if(!c){exitFocus();return}focusName=key5(c);cs.forEach(x=>x.classList.toggle('g4-focused',x===c));focusbar.hidden=false;let i=cs.indexOf(c),skip=s?.custom?.skip||[],x=counts5(c,s),valid=cs.reduce((a,c)=>a+counts5(c,s).done,0),goal=cs.reduce((a,c)=>a+counts5(c,s).n,0),next=cs.slice(i+1).find(c=>!skip.includes(key5(c))&&counts5(c,s).done<counts5(c,s).n)||cs.find(c=>c!==cs[i]&&!skip.includes(key5(c))&&counts5(c,s).done<counts5(c,s).n);$('#g4-focuscount').textContent=`${i+1} / ${cs.length} · ${valid} / ${goal} подх.`;let preview=$('#g5-nextpeek',p);if(!preview){preview=document.createElement('button');preview.id='g5-nextpeek';preview.type='button';preview.dataset.g5='queue-scroll';c.before(preview)}preview.innerHTML='<span class="g59-nextlabel">Далее</span><b>'+E(next?cardName(next):'Итоги')+'</b><span class="g59-chevron" aria-hidden="true"></span>';if(preview.nextElementSibling!==c)c.before(preview);c.hidden=false;let q=$('#g5-queue',p);if(!q){q=document.createElement('section');q.id='g5-queue';q.className='g5-surface';p.append(q)}let open=q.dataset.open==='1',editing=q.dataset.edit==='1',actionsOpen=!!$('.g52-sessionmore[open]',q),remaining=cs.filter(z=>!skip.includes(key5(z))&&counts5(z,s).done<counts5(z,s).n).length;preview.setAttribute('aria-expanded',String(open));preview.setAttribute('aria-controls','g59-queue-panel');q.classList.toggle('g52-ordering',editing);q.innerHTML=`<details class="g52-more g52-sessionmore"${actionsOpen?' open':''}><summary><span class="g59-title">Действия с тренировкой</span><span class="g59-chevron" aria-hidden="true"></span></summary><div class="g5-actions"><button class="g3-btn" data-g5="defer">Тренажёр занят</button><button class="g3-btn" data-g5="skip">${skip.includes(key5(c))?'Вернуть':'Пропустить'}</button><button class="g3-btn" data-g5="undo">↶ Отмена</button><button class="g3-btn" data-g5="add">+ Упражнение</button><button class="g3-btn" data-g5="time">Лимит времени</button><button class="g3-btn" data-g5="finish">Завершить тренировку</button><button class="g3-btn g510-delete" data-g5="delete-current">Удалить тренировку</button></div></details><div class="g59-queue-panel" id="g59-queue-panel"><button class="g5-queuehead" data-g5="toggle-queue" aria-expanded="${open}" aria-controls="g59-queue-list"><span class="g59-title">Очередь упражнений</span><span class="g59-counter"><span>${remaining} ост.</span><span class="g59-chevron" aria-hidden="true"></span></span></button><div id="g59-queue-list"${open?'':' hidden'}>${open?`<div class="g52-queue-tools"><button class="g3-btn" data-g52="reorder">${editing?'Готово':'Изменить порядок'}</button>${next?`<button class="g3-btn" data-g5="preview" data-name="${E(cardName(next))}">Техника следующего</button>`:''}</div>`+cs.map((z,j)=>{let a=counts5(z,s),n=key5(z),status=skip.includes(n)?'Пропущено':a.done>=a.n?'Выполнено':z===c?'Сейчас':a.done?'В процессе':'Ожидает';return `<div class="g5-qrow ${z===c?'current':''}"><button class="g5-qmain" data-g5="jump" data-i="${j}"><span class="g5-qnum">${skip.includes(n)?'–':a.done>=a.n?'✓':j+1}</span><span><b>${E(cardName(z))}</b><small>${status} · ${a.done}/${a.n}</small></span></button><button class="g3-btn g5-icon" data-g5="move-up" data-i="${j}" aria-label="Переместить выше" ${j===0?'disabled':''}>↑</button><button class="g3-btn g5-icon" data-g5="move-down" data-i="${j}" aria-label="Переместить ниже" ${j===cs.length-1?'disabled':''}>↓</button></div>`}).join(''):''}</div></div>`;let nav=$('.g4-focusnav');nav.innerHTML='<button class="g3-btn" data-g5="previous" '+(i===0?'disabled':'')+'>← Назад</button><button class="g3-btn g3-primary" data-g5="next">'+(next?'Следующее →':'Итоги ✓')+'</button>';let bar=$('#g5-focusprogress');if(!bar){bar=document.createElement('div');bar.id='g5-focusprogress';$('.g4-focustop').append(bar)}bar.innerHTML=`<i style="width:${goal?Math.min(100,valid/goal*100):0}%"></i>`;paintTime(p);};
+const oldPaintFocus=paintFocus;paintFocus=function(){if(!focusPanel)return;let p=focusPanel,s=ST.sessions[A.sid(p.dataset.day)],cs=order5(p,s),c=cs.find(x=>key5(x)===focusName)||cs[0];if(!c){exitFocus();return}focusName=key5(c);cs.forEach(x=>x.classList.toggle('g4-focused',x===c));focusbar.hidden=false;let i=cs.indexOf(c),skip=s?.custom?.skip||[],x=counts5(c,s),valid=cs.reduce((a,c)=>a+counts5(c,s).done,0),goal=cs.reduce((a,c)=>a+counts5(c,s).n,0),next=cs.slice(i+1).find(c=>!skip.includes(key5(c))&&counts5(c,s).done<counts5(c,s).n)||cs.find(c=>c!==cs[i]&&!skip.includes(key5(c))&&counts5(c,s).done<counts5(c,s).n);$('#g4-focuscount').textContent=`${i+1} / ${cs.length} · ${valid} / ${goal} подх.`;let preview=$('#g5-nextpeek',p);if(!preview){preview=document.createElement('button');preview.id='g5-nextpeek';preview.type='button';preview.dataset.g5='next';c.before(preview)}preview.innerHTML='<span class="g59-nextlabel">Далее</span><b>'+E(next?cardName(next):'Итоги')+'</b><span class="g59-chevron" aria-hidden="true"></span>';if(preview.nextElementSibling!==c)c.before(preview);c.hidden=false;let q=$('#g5-queue',p);if(!q){q=document.createElement('section');q.id='g5-queue';q.className='g5-surface';p.append(q)}let open=q.dataset.open==='1',editing=q.dataset.edit==='1',actionsOpen=!!$('.g52-sessionmore[open]',q),remaining=cs.filter(z=>!skip.includes(key5(z))&&counts5(z,s).done<counts5(z,s).n).length;preview.setAttribute('aria-expanded',String(open));preview.setAttribute('aria-controls','g59-queue-panel');q.classList.toggle('g52-ordering',editing);q.innerHTML=`<details class="g52-more g52-sessionmore"${actionsOpen?' open':''}><summary><span class="g59-title">Действия с тренировкой</span><span class="g59-chevron" aria-hidden="true"></span></summary><div class="g5-actions"><button class="g3-btn" data-g5="defer">Тренажёр занят</button><button class="g3-btn" data-g5="skip">${skip.includes(key5(c))?'Вернуть':'Пропустить'}</button><button class="g3-btn" data-g5="undo">↶ Отмена</button><button class="g3-btn" data-g5="add">+ Упражнение</button><button class="g3-btn" data-g5="time">Лимит времени</button><button class="g3-btn" data-g5="finish">Завершить тренировку</button><button class="g3-btn g510-delete" data-g5="delete-current">Удалить тренировку</button></div></details><div class="g59-queue-panel" id="g59-queue-panel"><button class="g5-queuehead" data-g5="toggle-queue" aria-expanded="${open}" aria-controls="g59-queue-list"><span class="g59-title">Очередь упражнений</span><span class="g59-counter"><span>${remaining} ост.</span><span class="g59-chevron" aria-hidden="true"></span></span></button><div id="g59-queue-list"${open?'':' hidden'}>${open?`<div class="g52-queue-tools"><button class="g3-btn" data-g52="reorder">${editing?'Готово':'Изменить порядок'}</button>${next?`<button class="g3-btn" data-g5="preview" data-name="${E(cardName(next))}">Техника следующего</button>`:''}</div>`+cs.map((z,j)=>{let a=counts5(z,s),n=key5(z),status=skip.includes(n)?'Пропущено':a.done>=a.n?'Выполнено':z===c?'Сейчас':a.done?'В процессе':'Ожидает';return `<div class="g5-qrow ${z===c?'current':''}"><button class="g5-qmain" data-g5="jump" data-i="${j}"><span class="g5-qnum">${skip.includes(n)?'–':a.done>=a.n?'✓':j+1}</span><span><b>${E(cardName(z))}</b><small>${status} · ${a.done}/${a.n}</small></span></button><button class="g3-btn g5-icon" data-g5="move-up" data-i="${j}" aria-label="Переместить выше" ${j===0?'disabled':''}>↑</button><button class="g3-btn g5-icon" data-g5="move-down" data-i="${j}" aria-label="Переместить ниже" ${j===cs.length-1?'disabled':''}>↓</button></div>`}).join(''):''}</div></div>`;let nav=$('.g4-focusnav');nav.innerHTML='<button class="g3-btn" data-g5="previous" '+(i===0?'disabled':'')+'>← Назад</button><button class="g3-btn g3-primary" data-g5="next">'+(next?'Следующее →':'Итоги ✓')+'</button>';let bar=$('#g5-focusprogress');if(!bar){bar=document.createElement('div');bar.id='g5-focusprogress';$('.g4-focustop').append(bar)}bar.innerHTML=`<i style="width:${goal?Math.min(100,valid/goal*100):0}%"></i>`;paintTime(p);};
 function start5(d,date=A.todayStr(),name=null){if(!$('#p-'+d))return;let other=activeSession();if(other&&(other.day!==d||other.date!==date)&&!confirm('Есть незавершённая тренировка. Открыть другую? Записи останутся.'))return;hideHome();$('#t-'+d)?.click();ST.cur=date;let p=$('#p-'+d),s=A.sess(d);if(!s.tm?.s){s.mode=s.mode||mode();applyTemplate(d,s);s.tm={s:Date.now(),e:Date.now()}}else if(s.tm.f){summary5(p);return}A.renderPanel(p);A.save(d);let cs=order5(p,s);let c=cs.find(c=>key5(c)===(name||s.custom?.focus))||cs.find(c=>!s.custom?.skip?.includes(key5(c))&&counts5(c,s).done<counts5(c,s).core)||cs[0];if(c)setFocus(p,c);else{exitFocus();window.scrollTo(0,0);toast5('Добавь первое упражнение')} }
 function applyTemplate(d,s){let k=planFor(d),t=prefs.templates[prefs.selected[k]]?.days?.[d];if(t&&!s.custom){s.custom=JSON.parse(JSON.stringify(t));s.custom.template=prefs.selected[k];if(s.custom.counts&&['light','deload'].includes(s.mode))Object.keys(s.custom.counts).forEach(n=>{let a=s.custom.counts[n];s.custom.counts[n]=Math.max(1,s.mode==='deload'?Math.round(a*.55):a-(a>=3?1:0))});if(t.sw)s.sw={...s.sw,...t.sw};if(t.extra)s.extra=[...new Set([...(s.extra||[]),...t.extra])]}}
 function summary5(p){let s=A.sess(p.dataset.day),arr=Object.entries(s.items||{}).flatMap(([n,it])=>(it.sets||[]).filter(x=>window.g3valid(x,s)).map(x=>({n,...x}))),r=arr.filter(x=>x.rir!==undefined&&x.rir!=='').map(x=>+x.rir),ex=new Set(arr.map(x=>x.n)),pr=[];ex.forEach(n=>{let prev=A.prevFor(n),old=(prev?.items?.[n]?.sets||[]).filter(x=>window.g3valid(x,prev));let best=arr.filter(x=>x.n===n&&x.w!==undefined&&x.w!=='').filter(x=>{let comparable=old.filter(y=>y.w!==undefined&&y.w!==''&&+x.w===+y.w&&(x.rir===undefined||y.rir===undefined||+x.rir===+y.rir));return comparable.length&&+x.r>Math.max(...comparable.map(y=>+y.r))});if(best.length&&!/Брусья|Подтягивания/i.test(n))pr.push(n+': больше повторов при том же весе (сравни технику и усилие)')});let planned=order5(p,s).reduce((a,c)=>a+counts5(c,s).core,0),initial=(s.plan||[]).reduce((a,x)=>a+(+x[2]||0),0),elapsed=duration510(s);openDialog('Итоги тренировки',`<div class="g5-finishhero"><span>✓</span><h2>${E(dayTitle(p.dataset.day))}</h2><p>Проверь результаты перед завершением</p></div><div class="g3-grid">${[[Math.max(0,elapsed)+' мин','Время'],[arr.length,'Рабочие подходы'],[ex.size,'Упражнения'],[arr.filter(x=>x.w!==undefined&&x.w!=='').length,'Подходы с весом']].map(([v,l])=>`<div class="g3-kpi"><b>${v}</b><small>${l}</small></div>`).join('')}</div><p class="note">Исходный план: ${initial||planned} · после изменений: ${planned} основных подходов. Пропущенные и черновики не считаются выполненными.</p>${pr.length?'<div class="g5-surface"><b>Прогресс относительно прошлого занятия</b>'+pr.map(x=>'<p>'+E(x)+'</p>').join('')+'</div>':''}<label class="g510-duration">Длительность, мин<input class="g3-mode" id="g510-duration" type="number" inputmode="numeric" min="0" max="1440" step="1" value="${Math.min(1440,Math.max(0,elapsed))}"></label>${!s.tm?.f&&s.tm?.e&&Date.now()-s.tm.e>30*60000?'<p class="note">Давно не было действий. Подставлено время до последней активности; при необходимости исправь его.</p>':''}<label>Как прошла тренировка?<select id="g5-feeling" class="g3-mode"><option value="">Не оценивать</option>${['Легче обычного','Оптимальная нагрузка','Тяжело, но справился','Слишком тяжело'].map(v=>`<option ${s.custom?.feeling===v?'selected':''}>${v}</option>`).join('')}</select></label><button class="g3-btn g3-primary g3-wide" data-g5="save-finish" data-day="${p.dataset.day}">${s.tm?.f?'Готово':'Сохранить и завершить'}</button><button class="g3-btn g3-wide g510-delete" data-g5="delete-record" data-id="${E(A.recordId(s))}">Удалить тренировку</button>`)}
@@ -1537,7 +1590,7 @@ function compact52(p,d){
   let b=document.createElement('button');b.className='g3-btn g3-wide g3-open';b.dataset.day='W';b.textContent='Замеры тела (необязательно)';content.append(b);
  }
  workoutCards(p).forEach(c=>{let log=$('.log',c);if(!log)return;let fast=$('.g5-fast',log);if(!fast||$('.g52-exmenu',log))return;
- let m=document.createElement('details');m.className='g52-more g52-exmenu';m.innerHTML='<summary><span class="g59-title">Настройки упражнения</span><span class="g59-chevron" aria-hidden="true"></span></summary><div class="g52-menucontent"></div>';let content=$('.g52-menucontent',m);let copy=$('.g3-copy',log);if(copy){copy.textContent='Подставить прошлую тренировку';content.append(copy)}let repeat=$('[data-g5=repeat]',fast);if(repeat){repeat.textContent='Повторить подход';repeat.classList.add('g52-repeat');log.append(repeat)}content.append(fast);log.append(m);
+ let m=document.createElement('details');m.className='g52-more g52-exmenu';m.innerHTML='<summary><span class="g59-title">Настройки упражнения</span><span class="g59-chevron" aria-hidden="true"></span></summary><div class="g52-menucontent"></div>';let content=$('.g52-menucontent',m);let copy=$('.g3-copy',log);if(copy){copy.textContent='Подставить прошлую тренировку';content.append(copy)}let repeat=$('[data-g5=repeat]',fast);if(repeat){repeat.textContent='Повторить подход';repeat.classList.add('g52-repeat');log.append(repeat)}content.append(fast);log.append(m);addExerciseOptions6(c);
  });
  let zone=$('.g3-extra-zone',p);if(zone&&!$('.g52-extrasmenu',zone)){let menu=document.createElement('details');menu.className='g52-more g52-extrasmenu';menu.innerHTML='<summary>Добавить упражнение <span>＋</span></summary>';for(let x of [...zone.children])if(!x.classList.contains('g3-extra-cards')&&x.tagName!=='H3')menu.append(x);zone.append(menu);let h=$('h3',zone);if(h)h.hidden=true;}
 }
@@ -1609,9 +1662,58 @@ function showUnfinished6(){
  openDialog('Незавершённые тренировки',`<div class="g6-sessions">${rows}</div>`);
 }
 function estimate6(p,s){if(!p)return '—';let a=0,n=0;$$('.card[data-g3base]',p).filter(c=>!c.classList.contains('extra-card')).forEach(c=>{let k=targetCount(c,s?.mode||mode(),true);if(!k)return;n++;a+=k*(/Болгарские|на одной ноге/i.test(cardName(c))?1.33:.67)+Math.max(0,k-1)*(+c.dataset.rest||120)/60});return Math.ceil(a+18+Math.max(0,n-1)*1.5)}
-// Responsive layout: move the existing controls, not their data bindings.
-const oldPaint6=paintFocus;paintFocus=function(){oldPaint6();if(!focusPanel)return;let p=focusPanel,s=ST.sessions[A.sid(p.dataset.day)],c=$('.g4-focused',p);if(!c)return;let bar=$('.g4-focustop');if(!$('#g6-pause',bar)){let b=document.createElement('button');b.id='g6-pause';b.className='g3-btn';b.dataset.g6='pause';bar.insertBefore(b,$('#g5-focusprogress',bar)||null)}$('#g6-pause').textContent=running6(s)?'Ⅱ':'▶';$('#g6-pause').setAttribute('aria-label',running6(s)?'Пауза тренировки':'Возобновить тренировку');let peek=$('#g5-nextpeek',p),q=$('#g5-queue',p);if(peek&&peek.nextElementSibling!==c)c.before(peek);let log=$('.log',c),menu=log&&$('.g52-exmenu',log),sum=$('details.ex>summary',c);if(menu&&sum&&!$('.g6-ex-options',sum)){let b=document.createElement('button');b.type='button';b.className='g6-ex-options';b.dataset.g6='exercise-menu';b.setAttribute('aria-label','Действия с упражнением');sum.append(b)}let swapBtn=$('.g4-swap',c);if(swapBtn)swapBtn.hidden=true;
+const clockIcons6={
+ pause:'<rect x="5" y="4" width="5" height="16" rx="2"/><rect x="14" y="4" width="5" height="16" rx="2"/>',
+ play:'<path d="M7 5.8c0-1.5 1.6-2.4 2.9-1.6l10 6.2a1.9 1.9 0 0 1 0 3.2l-10 6.2A1.9 1.9 0 0 1 7 18.2z"/>'
 };
+const oldPaint6=paintFocus;
+paintFocus=function(){
+ oldPaint6();
+ if(!focusPanel)return;
+ const p=focusPanel,s=ST.sessions[A.sid(p.dataset.day)],c=$('.g4-focused',p);
+ if(!c)return;
+ const bar=$('.g4-focustop');
+ let button=$('#g6-pause',bar);
+ if(!button){
+   button=document.createElement('button');
+   button.type='button';
+   button.id='g6-pause';
+   button.className='g3-btn';
+   button.dataset.g6='pause';
+   bar.insertBefore(button,$('#g5-focusprogress',bar)||null);
+ }
+ const running=running6(s);
+ const icon=running?'pause':'play';
+ if(button.dataset.icon!==icon){
+   button.dataset.icon=icon;
+   button.innerHTML=`<svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">${clockIcons6[icon]}</svg>`;
+   button.setAttribute('aria-label',running?'Пауза тренировки':'Возобновить тренировку');
+ }
+ const swapBtn=$('.g4-swap',c);
+ if(swapBtn)swapBtn.hidden=true;
+};
+function addExerciseOptions6(card){
+ const summary=$('details.ex>summary',card);
+ if(!summary||$('.g6-ex-options',summary))return;
+ const button=document.createElement('button');
+ button.type='button';
+ button.className='g6-ex-options';
+ button.dataset.g6='exercise-menu';
+ button.setAttribute('aria-label','Действия с упражнением');
+ summary.append(button);
+}
+function openExerciseOptions6(card){
+ if(card.classList.contains('g4-focused')&&document.body.classList.contains('g4-workout')){
+   exerciseMenu6(card);
+   return;
+ }
+ const details=$('details.ex',card),menu=$('.g52-exmenu',card);
+ if(!details||!menu)return;
+ details.open=true;
+ menu.open=true;
+ $('summary',menu).focus();
+ menu.scrollIntoView({block:'nearest'});
+}
 function exerciseMenu6(c){let n=cardName(c),d=c.closest('.panel').dataset.day;dialog.dataset.day=d;dialog.dataset.exercise=n;openDialog('Упражнение',`<div class="g6-menu"><button data-g6="swap">Заменить упражнение</button><button data-g6="fill-weight">Подставить последний вес</button><button data-g6="repeat">Повторить подход</button><button data-g6="weight-step">Шаг рабочего веса</button><button data-g6="favorite">${prefs.favorites.includes(n)?'Убрать из избранного':'В избранное'}</button><button data-g6="equipment-note">Оборудование и заметки</button><button data-g6="defer">Тренажёр занят · отложить</button><button data-g6="skip">Пропустить / вернуть</button></div>`)}
 function note6(n){let v=prefs.notes6?.[n]||{};openDialog('Оборудование и заметки',`<form id="g6-noteform"><label>Тренажёр / оборудование<input name="equipment" class="g3-mode" value="${E(v.equipment||'')}" maxlength="100"></label><label>Как записывается вес<select class="g3-mode" name="weightType">${['Не указано','На одну гантель','Суммарный вес','Вес на тренажёре','Помощь гравитрона'].map(x=>`<option ${v.weightType===x?'selected':''}>${x}</option>`).join('')}</select></label><label>Угол, сиденье, рукоятка, заметка<textarea name="note" rows="4" maxlength="500">${E(v.note||'')}</textarea></label><button class="g3-btn g3-primary g3-wide">Сохранить</button></form>`);dialog.dataset.exercise=n;}
 // Summary editing is isolated from plan and existing record keys.
@@ -1627,7 +1729,7 @@ let pendingImport6=null;
 const originalSummary6=summary5;summary5=function(p){originalSummary6(p);let s=ST.sessions[A.sid(p.dataset.day)];if(s?.tm?.f){let b=document.createElement('button');b.className='g3-btn g3-wide';b.dataset.g6='edit-record';b.dataset.id=A.recordId(s);b.textContent='Редактировать подходы';$('#g4-dialogbody').append(b);if(s.date===A.todayStr()){let n=document.createElement('button');n.className='g3-btn g3-wide';n.dataset.g6='new';n.dataset.day=s.day;n.textContent='Начать ещё одну';$('#g4-dialogbody').append(n)}}};
 function openRecord6(id,finish=false){let s=ST.sessions[id];if(!s)return;hideHome();$('#t-'+s.day)?.click();A.selectSession(id);A.renderPanel($('#p-'+s.day));if(finish)summary5($('#p-'+s.day));}
 // capture our own actions and exact resume IDs before the old delegated handlers.
-document.addEventListener('click',e=>{let b=e.target.closest('[data-g6]');if(!b)return;e.preventDefault();e.stopImmediatePropagation();let cmd=b.dataset.g6,id=b.dataset.id,s=id&&ST.sessions[id],c=focusPanel&&$('.g4-focused',focusPanel),current=focusPanel&&ST.sessions[A.sid(focusPanel.dataset.day)];if(cmd==='unfinished')showUnfinished6();else if(cmd==='resume'&&s){if(dialog.open&&ST.loaded)dialog.close();start5(s.day,s.date,s.custom?.focus,id)}else if(cmd==='new'){if(dialog.open)dialog.close();start5(b.dataset.day,A.todayStr(),null,null,true);}else if(cmd==='results'||cmd==='finish')openRecord6(id,true);else if(cmd==='delete')deleteDialog510(id);else if(cmd==='edit-record')editRecord6(id);else if(cmd==='pause'&&current){if(running6(current)){pause6(current);A.stopRest()}else resume6(current);paintFocus();toast5(running6(current)?'Тренировка продолжается':'Тренировка на паузе')}else if(cmd==='exercise-menu'&&c)exerciseMenu6(c);else if(cmd==='swap'&&c)swap(c);else if(cmd==='equipment-note'&&c)note6(cardName(c));else if(cmd==='fill-weight'&&c){dialog.close();let n=cardName(c),prev=A.prevFor(n),last=(prev?.items?.[n]?.sets||[]).filter(r=>g3valid(r,prev)&&r.w!==undefined&&r.w!=='').at(-1);if(!last){toast5('Нет предыдущего веса');return}let row=$$('.setrow:not(.g3-cut)',c).find(r=>!setObj(current,r).warm&&!window.g3valid(setObj(current,r),current));if(row){let f=$('[data-f=w]',row);f.value=last.w;f.dispatchEvent(new Event('input',{bubbles:true}));toast5('Вес подставлен, подтверди после подхода')}}else if(['repeat','favorite','weight-step'].includes(cmd)&&c){dialog.close();$('[data-g5='+cmd+']',c)?.click()}else if(['defer','skip'].includes(cmd)){dialog.close();$('[data-g5='+cmd+']',$('#g5-queue'))?.click()}else if(cmd==='progress'){progressTab6='load';$('#bnav [data-sec=log]').click();}else if(cmd==='backup')backup6();else if(cmd==='export')download6({schema:'gym6-backup',created:new Date().toISOString(),sessions:window.__journal.all(),raw:A.backupRaw(),prefs,theme:read5('gym5-theme','auto'),accent:read5('gym6-accent','auto')},'gym-backup-'+A.todayStr()+'.json');else if(cmd==='restore'&&pendingImport6){let data=pendingImport6,restorePrefs=$('#g6-restoreprefs')?.checked;pendingImport6=null;b.disabled=true;window.__journal.importAll(data.sessions).then(()=>{if(restorePrefs&&data.prefs){let v=data.prefs;if(Array.isArray(v.favorites)&&Array.isArray(v.blocked)&&v.templates&&v.selected&&v.calendar&&v.steps){prefs={...prefs,...v};savePrefs()}if(['auto','dark','light','graphite','midnight','forest','electric','lime','ember','daylight'].includes(data.theme)){write5('gym5-theme',data.theme);if(data.theme==='auto')delete document.documentElement.dataset.theme;else document.documentElement.dataset.theme=data.theme}if(Object.hasOwn(palettes6,data.accent)){write5('gym6-accent',data.accent);accent6()}}dialog.close();toast5('Импорт обработан · проверь журнал и синхронизацию')}).catch(()=>toast5('Ошибка импорта · проверь данные'))}else if(cmd==='progress-view'){progressTab6=b.dataset.view;window.__enh.all()}else if(cmd==='profile-view'){profileTab6=b.dataset.view;profile6()}else if(cmd==='help-view'){let t=$('#t-'+b.dataset.view);if(t)t.click()}else if(cmd==='settings')settings5();},true);
+document.addEventListener('click',e=>{let b=e.target.closest('[data-g6]');if(!b)return;e.preventDefault();e.stopImmediatePropagation();let cmd=b.dataset.g6,id=b.dataset.id,s=id&&ST.sessions[id],c=focusPanel&&$('.g4-focused',focusPanel),current=focusPanel&&ST.sessions[A.sid(focusPanel.dataset.day)];if(cmd==='unfinished')showUnfinished6();else if(cmd==='resume'&&s){if(dialog.open&&ST.loaded)dialog.close();start5(s.day,s.date,s.custom?.focus,id)}else if(cmd==='new'){if(dialog.open)dialog.close();start5(b.dataset.day,A.todayStr(),null,null,true);}else if(cmd==='results'||cmd==='finish')openRecord6(id,true);else if(cmd==='delete')deleteDialog510(id);else if(cmd==='edit-record')editRecord6(id);else if(cmd==='pause'&&current){if(running6(current)){pause6(current);A.stopRest()}else resume6(current);paintFocus();toast5(running6(current)?'Тренировка продолжается':'Тренировка на паузе')}else if(cmd==='exercise-menu')openExerciseOptions6(b.closest('.card'));else if(cmd==='swap'&&c)swap(c);else if(cmd==='equipment-note'&&c)note6(cardName(c));else if(cmd==='fill-weight'&&c){dialog.close();let n=cardName(c),prev=A.prevFor(n),last=(prev?.items?.[n]?.sets||[]).filter(r=>g3valid(r,prev)&&r.w!==undefined&&r.w!=='').at(-1);if(!last){toast5('Нет предыдущего веса');return}let row=$$('.setrow:not(.g3-cut)',c).find(r=>!setObj(current,r).warm&&!window.g3valid(setObj(current,r),current));if(row){let f=$('[data-f=w]',row);f.value=last.w;f.dispatchEvent(new Event('input',{bubbles:true}));toast5('Вес подставлен, подтверди после подхода')}}else if(['repeat','favorite','weight-step'].includes(cmd)&&c){dialog.close();$('[data-g5='+cmd+']',c)?.click()}else if(['defer','skip'].includes(cmd)){dialog.close();$('[data-g5='+cmd+']',$('#g5-queue'))?.click()}else if(cmd==='progress'){progressTab6='load';$('#bnav [data-sec=log]').click();}else if(cmd==='backup')backup6();else if(cmd==='export')download6({schema:'gym6-backup',created:new Date().toISOString(),sessions:window.__journal.all(),raw:A.backupRaw(),prefs,theme:read5('gym5-theme','auto'),accent:read5('gym6-accent','auto')},'gym-backup-'+A.todayStr()+'.json');else if(cmd==='restore'&&pendingImport6){let data=pendingImport6,restorePrefs=$('#g6-restoreprefs')?.checked;pendingImport6=null;b.disabled=true;window.__journal.importAll(data.sessions).then(()=>{if(restorePrefs&&data.prefs){let v=data.prefs;if(Array.isArray(v.favorites)&&Array.isArray(v.blocked)&&v.templates&&v.selected&&v.calendar&&v.steps){prefs={...prefs,...v};savePrefs()}if(['auto','dark','light','graphite','midnight','forest','electric','lime','ember','daylight'].includes(data.theme)){write5('gym5-theme',data.theme);if(data.theme==='auto')delete document.documentElement.dataset.theme;else document.documentElement.dataset.theme=data.theme}if(Object.hasOwn(palettes6,data.accent)){write5('gym6-accent',data.accent);accent6()}}dialog.close();toast5('Импорт обработан · проверь журнал и синхронизацию')}).catch(()=>toast5('Ошибка импорта · проверь данные'))}else if(cmd==='progress-view'){progressTab6=b.dataset.view;window.__enh.all()}else if(cmd==='profile-view'){profileTab6=b.dataset.view;profile6()}else if(cmd==='help-view'){let t=$('#t-'+b.dataset.view);if(t)t.click()}else if(cmd==='settings')settings5();},true);
 document.addEventListener('change',async e=>{let t=e.target;if(t.id==='g6-accent'){write5('gym6-accent',t.value);accent6()}if(t.id==='g6-import'&&t.files[0]){let z=$('#g6-importpreview');try{let v=JSON.parse(await t.files[0].text()),sessions=v.schema==='gym6-backup'?v.sessions:v;if(!sessions||typeof sessions!=='object'||Array.isArray(sessions))throw Error();let entries=Object.entries(sessions).filter(([id,s])=>s&&typeof s==='object'&&/^\d{4}-\d{2}-\d{2}$/.test(s.date)&&s.items&&typeof s.items==='object'&&Object.values(s.items).every(it=>it&&Array.isArray(it.sets)));if(!entries.length)throw Error();pendingImport6={sessions:Object.fromEntries(entries),prefs:v.schema==='gym6-backup'&&v.prefs&&typeof v.prefs==='object'&&!Array.isArray(v.prefs)?v.prefs:null,theme:v.theme,accent:v.accent};z.innerHTML=`<p class="note">Найдено записей: ${entries.length}. Совпадения: ${entries.filter(([id])=>ST.sessions[id]||ST.deletedAt[id]).length}. Служебные записи автоматически не заменяются.</p>${pendingImport6.prefs?'<label class="g5-equip"><input type="checkbox" id="g6-restoreprefs">Восстановить также оформление и настройки программ</label>':''}<button class="g3-btn g3-primary g3-wide" data-g6="restore">Восстановить записи</button>`}catch(_){pendingImport6=null;z.textContent='Не удалось прочитать резервную копию.'}}});
 document.addEventListener('submit',e=>{if(e.target.id==='g6-noteform'){e.preventDefault();prefs.notes6=prefs.notes6||{};prefs.notes6[dialog.dataset.exercise]=Object.fromEntries(new FormData(e.target));savePrefs();dialog.close();toast5('Заметка сохранена')}if(e.target.id==='g6-recordform'){e.preventDefault();let id=dialog.dataset.edit6,s=ST.sessions[id];if(!s)return;let f=new FormData(e.target);Object.entries(s.items).forEach(([n,it],j)=>(it.sets||[]).forEach((r,i)=>{let w=f.get(`w_${j}_${i}`),v=f.get(`r_${j}_${i}`);if(w!==String(r.w??'')||v!==String(r.r??''))delete r.rir;if(w!=='')r.w=w;else delete r.w;if(v!=='')r.r=v;else delete r.r;if(!r.warm)r.ok=f.has(`ok_${j}_${i}`)&&v!==''?1:0}));if(s.tm?.s&&s.tm.f){s.tm.a6=+f.get('minutes')*60000;s.tm.e=s.tm.s+s.tm.a6;s.tm.run6=null}A.saveRecord(id);dialog.close();A.renderAll();toast5('Изменения сохранены')}});
 // Record user activity, but never count long idle gaps or resume a paused workout silently.
