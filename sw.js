@@ -1,5 +1,5 @@
-/* Optional service worker for Gym 5.0. Place alongside index.html on HTTPS. */
-const CACHE='gym5-shell-v1';
+/* Optional service worker for Gym 5.3. Place alongside index.html on HTTPS. */
+const CACHE='gym5-shell-v4';
 const SHELL=new URL('./index.html',self.location.href).href;
 self.addEventListener('install',e=>e.waitUntil(caches.open(CACHE).then(c=>c.add(new Request(SHELL,{cache:'reload'}))).then(()=>self.skipWaiting())));
 self.addEventListener('activate',e=>e.waitUntil(caches.keys().then(keys=>Promise.all(keys.filter(k=>k.startsWith('gym5-shell-')&&k!==CACHE).map(k=>caches.delete(k)))).then(()=>self.clients.claim())));
