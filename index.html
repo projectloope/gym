@@ -427,7 +427,7 @@ main{padding-top:calc(8px + env(safe-area-inset-top,0px))!important}
 .g5-homehead small::first-letter{text-transform:uppercase}
 .g5-homehead h2{margin:4px 0 0}
 .g511-homeactions{display:flex;align-items:center;gap:8px;flex:0 0 auto}
-.g511-homeactions .g511-program{display:flex;align-items:center;justify-content:center;gap:8px;box-sizing:border-box;height:48px;min-height:48px;padding:0 12px!important;border-radius:999px!important;background:var(--card);color:var(--ink);font-size:14px;white-space:nowrap;margin:0!important;flex:none}
+.g511-homeactions .g511-program{display:flex;align-items:center;justify-content:center;gap:8px;box-sizing:border-box;height:48px;min-height:48px;padding:0 20px!important;border-radius:999px!important;background:var(--card);color:var(--ink);font-size:14px;white-space:nowrap;margin:0!important;flex:none}
 .g511-program .g511-program-arrow{display:block;width:7px;height:12px;flex:none;color:var(--muted)}
 .g511-homeactions .g52-settings,.g4-dialoghead .g511-circle{display:grid;place-items:center;box-sizing:border-box;width:48px!important;height:48px!important;min-width:48px!important;max-width:48px!important;min-height:48px!important;max-height:48px!important;flex:0 0 48px!important;aspect-ratio:1/1;border-radius:50%!important;padding:0!important;margin:0!important;line-height:1;border:0;background:var(--row);color:var(--ink)}
 .g511-homeactions .g52-settings{background:var(--card)!important}
@@ -448,7 +448,7 @@ main{padding-top:calc(8px + env(safe-area-inset-top,0px))!important}
 .g511-swatch-bg{background:var(--paper)}.g511-swatch-card{background:var(--card)}.g511-swatch-field{background:var(--row)}.g511-swatch-accent{background:var(--teal)}
 .g511-preview-label{color:var(--muted);font-size:12px;margin-left:2px}
 .g511-version{margin:2px 0;color:var(--muted);font-size:12px;text-align:center}
-@media(max-width:340px){.g511-homeactions{gap:6px}.g511-homeactions .g511-program{padding:0 8px!important;font-size:13px}.g5-homehead small{font-size:12px}.g5-homehead h2{font-size:27px}}
+@media(max-width:340px){.g511-homeactions{gap:6px}.g511-homeactions .g511-program{padding:0 16px!important;font-size:13px}.g5-homehead small{font-size:12px}.g5-homehead h2{font-size:27px}}
 /* High-contrast palettes: brighter labels, tinted surfaces, solid primary actions. */
 :root[data-theme=electric],:root[data-theme=lime],:root[data-theme=ember]{--paper:#000000;--card:#181818;--row:#29292c;--ink:#ffffff;--muted:#c2c2c9;--line:#49494e;--ok:#8af1b2;--ok-bg:#143d29;--watch:#ffd085;--watch-bg:#473015;--alert:#ff9aa1;--alert-bg:#482128;--add:#ddc1ff;--add-bg:#38234e;--g4-muscle:#6c6c73;--g4-outline:#525258;--g53-nav:rgba(24,24,24,.78);--g53-navline:#55555b;--g53-onaccent:#071019;color-scheme:dark}
 :root[data-theme=electric]{--teal:#41b9ff;--teal-soft:#123b58}
@@ -608,6 +608,19 @@ body:not(.g4-workout) .card>details.ex:has(>summary.g6-ex-header)>.body{border-t
 .g6-month-calendar .g6-month-day{background:var(--row);color:var(--muted)}
 .g6-month-calendar .g6-month-done{background:var(--teal-soft);color:var(--teal);font-weight:700}
 .g6-month-calendar .g6-month-day[aria-current=date]{box-shadow:inset 0 0 0 1px var(--line);color:var(--ink)}
+.g6-weight-trend{
+  display:grid;
+  gap:6px;
+  margin-top:var(--gym-space-3);
+  padding:var(--gym-space-3);
+  border-radius:var(--gym-field);
+  background:var(--row);
+}
+.g6-weight-trend header{display:flex;align-items:center;justify-content:space-between;gap:8px;font-size:14px}
+.g6-weight-trend small{color:var(--muted);font-size:12px;line-height:1.35}
+.g6-weight-change{flex:none;padding:3px 8px;border-radius:var(--gym-pill);font-variant-numeric:tabular-nums;background:var(--card)}
+.g6-weight-change[data-trend=up]{background:var(--ok-bg);color:var(--ok)}
+.g6-weight-change[data-trend=down]{background:var(--alert-bg);color:var(--alert)}
 .g6-volume-chart{margin:var(--gym-space-4) 0 0}
 .g6-volume-chart figcaption{font-size:13px;font-weight:650}
 .g6-volume-chart ol{display:grid;grid-template-columns:repeat(var(--g6-bars),minmax(0,1fr));gap:4px;padding:0;margin:8px 0 0;list-style:none}
@@ -1943,6 +1956,7 @@ function drawHomePeriod6(root){
    const month=homeMonth6(A.todayStr());
    card.innerHTML=`<div class="g6-segments g6-home-period" role="group" aria-label="Период прогресса">${period}</div>
      ${month}
+     ${homeWeightTrend6("month")}
      <button type="button" class="g3-btn g3-wide g6-period-link" data-g6="history">История ›</button>`;
    return;
  }
@@ -1954,7 +1968,62 @@ function drawHomePeriod6(root){
    <div class="g6-line"><span>Вне программы · дом и зал</span><b>${x.extra}</b></div>
    <div class="g6-line"><span>Время завершённых занятий</span><b>${x.minutes} мин</b></div>
    ${homeWeekChart6()}
+   ${homeWeightTrend6("week")}
    <button type="button" class="g3-btn g3-wide g6-period-link" data-g6="progress">Подробнее ›</button>`;
+}
+function weightComparisonDates6(period,today){
+ const [year,month,day]=today.split('-').map(Number);
+ if(period==='month'){
+   const previousLength=new Date(year,month-1,0,12).getDate();
+   return [
+     dateKey(new Date(year,month-1,1,12)),
+     dateKey(new Date(year,month-2,1,12)),
+     dateKey(new Date(year,month-2,Math.min(day,previousLength),12))
+   ];
+ }
+ const date=new Date(year,month-1,day,12),weekday=(date.getDay()+6)%7;
+ return [dateKey(new Date(year,month-1,day-weekday,12)),
+   dateKey(new Date(year,month-1,day-weekday-7,12)),
+   dateKey(new Date(year,month-1,day-7,12))];
+}
+function bestWeights6(sessions,from,to){
+ const best=new Map();
+ for(const session of sessions){
+   if(session.day==='W'||session.date<from||session.date>to)continue;
+   for(const [name,item] of Object.entries(session.items||{})){
+     if(/гравитрон|Брусья|Подтягивания/i.test(name))continue;
+     for(const set of item.sets||[]){
+       if(!window.g3valid(set,session))continue;
+       const weight=Number(String(set.w??'').replace(',','.')),reps=Number(set.r);
+       if(!Number.isFinite(weight)||weight<=0||!Number.isInteger(reps)||reps<=0)continue;
+       if(!best.has(name))best.set(name,new Map());
+       const weights=best.get(name);
+       weights.set(reps,Math.max(weight,weights.get(reps)||0));
+     }
+   }
+ }
+ return best;
+}
+function homeWeightTrend6(period){
+ const today=A.todayStr(),[start,previousStart,previousEnd]=weightComparisonDates6(period,today);
+ const sessions=Object.values(ST.sessions);
+ const current=bestWeights6(sessions,start,today),prior=bestWeights6(sessions,previousStart,previousEnd);
+ const changes=[];
+ for(const [name,weights] of current){
+   const previous=prior.get(name);
+   if(!previous)continue;
+   const matches=[...weights].filter(([reps])=>previous.has(reps));
+   if(!matches.length)continue;
+   // Average changes by repetition count within each exercise, then give each exercise equal weight.
+   changes.push(matches.reduce((sum,[reps,weight])=>sum+(weight/previous.get(reps)-1)*100,0)/matches.length);
+ }
+ if(!changes.length)return '<section class="g6-weight-trend"><header><b>Рабочие веса</b></header><small>Пока нет подходов для сравнения. Нужны одинаковые упражнения и число повторов в обоих периодах.</small></section>';
+ const delta=Math.round(10*changes.reduce((sum,value)=>sum+value,0)/changes.length)/10;
+ const formatted=(delta>0?'+':'')+new Intl.NumberFormat('ru-RU',{maximumFractionDigits:1}).format(delta||0);
+ const trend=delta>0?'up':delta<0?'down':'flat';
+ return `<section class="g6-weight-trend"><header><b>Рабочие веса</b><strong class="g6-weight-change" data-trend="${trend}">${formatted}%</strong></header>
+   <small>К тому же отрезку ${period==='month'?'прошлого месяца':'прошлой недели'} · упражнений: ${changes.length}</small>
+   <small>Среднее изменение лучших весов при одинаковом числе повторов.</small></section>`;
 }
 function countWorkSets6(session){
  return Object.values(session.items||{}).reduce((total,item)=>
