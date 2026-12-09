@@ -635,7 +635,6 @@ body:not(.g4-workout) .card>details.ex:has(>summary.g6-ex-header)>.body{border-t
 .g6-month-legend{margin:8px 0 0;color:var(--muted);font-size:12px}
 
 .g6-week .g6-week-kpi{margin-block-start:var(--gym-space-1)}
-.g6-week-kpi>.g6-week-meter:first-child{background:var(--teal-soft)}
 .g6-week-meter{
   display:grid;
   gap:6px;
@@ -1864,7 +1863,7 @@ function updateCalendarPreview6(){
 document.addEventListener('change',e=>{if(e.target.id==='g5-from')updateCalendarPreview6()});
 function chooseToday6(){
  const k=active(),today=A.todayStr();
- openDialog('Выбрать тренировку',`<p class="note">Занятие запишется на сегодня. Расписание программы сохранится.</p>
+ openDialog('Выбрать тренировку',`<p class="note" data-g6-training-picker>Занятие запишется на сегодня. Расписание программы сохранится.</p>
    <div class="g6-menu">${plans[k].map(day=>{
      const record=latest6(today,day),action=record?.tm?.s&&!record.tm.f?'Продолжить':'Начать';
      const name=dayTitle(day).replace(/^.*? · /,'');
@@ -2358,6 +2357,21 @@ function returnFromSubdialog6(){
  parent();
  return true;
 }
+function isTrainingPickerBackdrop6(event){
+ if(event.target!==dialog||!dialog.open||!dialog.querySelector('[data-g6-training-picker]'))return false;
+ const rect=dialog.getBoundingClientRect();
+ return event.clientX<rect.left||event.clientX>=rect.right||
+   event.clientY<rect.top||event.clientY>=rect.bottom;
+}
+let trainingPickerBackdropDown6=false;
+dialog.addEventListener('pointerdown',event=>{
+ trainingPickerBackdropDown6=isTrainingPickerBackdrop6(event);
+});
+dialog.addEventListener('click',event=>{
+ const dismiss=trainingPickerBackdropDown6&&isTrainingPickerBackdrop6(event);
+ trainingPickerBackdropDown6=false;
+ if(dismiss)dialog.close();
+});
 dialog.addEventListener('cancel',e=>{if(returnFromSubdialog6())e.preventDefault()});
 function back6(){
  if(dialog.open){if(!returnFromSubdialog6())dialog.close();return}
