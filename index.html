@@ -868,6 +868,35 @@ body:not(.g4-workout) .card>details.ex:has(>summary.g6-ex-header)>.body{border-t
 :root:is([data-theme=aurora],[data-theme=nebula],[data-theme=magma],[data-theme=abyss],[data-theme=iris],[data-theme=lagoon]) :is(#g3-home>.g5-hero,.g511-theme-preview){
  background-image:linear-gradient(120deg,color-mix(in srgb,var(--teal) 9%,transparent),transparent 55%,color-mix(in srgb,var(--hue-end) 11%,transparent))!important;
 }
+/* The sticky tab bar occupies the top safe area before main on these two screens. */
+body:is([data-sec=ref],[data-sec=body]):not(.g3-onhome):not(.g51-onplan):not(.g4-workout) .tabs{padding-top:var(--g6-safe-top)}
+body:is([data-sec=ref],[data-sec=body]):not(.g3-onhome):not(.g51-onplan):not(.g4-workout) .tabs button{height:auto;line-height:1.2;white-space:nowrap}
+body:is([data-sec=ref],[data-sec=body]):not(.g3-onhome):not(.g51-onplan):not(.g4-workout) main{padding-top:8px!important}
+
+/* Keep modal windows centered in the space between Telegram's controls. */
+#g4-dialog[open]{
+ top:var(--g6-safe-top);bottom:var(--g6-safe-bottom);margin-block:auto;
+ max-height:calc(100dvh - var(--g6-safe-top) - var(--g6-safe-bottom) - 24px);
+}
+#g6-profile-tabs .g6-segments button{flex:auto;white-space:normal;overflow-wrap:anywhere}
+@media(max-width:360px){
+ .g511-homeactions .g511-program{padding-inline:10px!important}
+ .g5-homehead h2{font-size:24px}
+}
+body:not(.g4-workout) #restbar{bottom:calc(84px + var(--g6-safe-bottom))}
+body:not(.g4-workout):has(#restbar:not([hidden])) main{padding-bottom:calc(214px + var(--g6-safe-bottom))!important}
+html:has(body.g4-workout){
+ scroll-padding-top:calc(var(--g6-safe-top) + var(--g6-top-h) + 8px);
+ scroll-padding-bottom:calc(var(--g6-safe-bottom) + var(--g6-dock-h) + 16px)!important;
+}
+.g4-workout .g3-row,.g4-workout .g54-actions{scroll-margin-bottom:4px}
+@media(max-height:680px){
+ .g4-workout #g6-dock{gap:6px;padding:6px}
+ .g4-workout #g6-dock #restbar{grid-template-columns:1fr repeat(3,minmax(44px,1fr));gap:4px;padding:0 0 6px!important}
+ .g4-workout #g6-dock #restbar .rt-l{display:none}
+ .g4-workout #g6-dock #restbar .rt-t{font-size:17px;justify-self:center;align-self:center}
+ .g4-workout #g6-dock #restbar button{height:44px}
+}
 </style>
 </head>
 <body>
@@ -1932,7 +1961,7 @@ function exitFocus(){document.body.classList.remove('g4-workout');$$('.g4-active
 const focusbar=document.createElement('div');focusbar.id='g4-focusbar';focusbar.hidden=true;focusbar.innerHTML='<div class="g4-focustop"><button type="button" class="g3-btn" data-g4="exit">← Все упражнения</button><div class="g54-focusstatus"><span id="g4-focuscount"></span><span id="g54-focusclock" class="g54-clock" aria-label="Длительность тренировки"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="13" r="8"/><path d="M12 9v4l3 2M9 2h6"/></svg><time>00:00:00</time></span></div></div><div class="g4-focusnav"><button type="button" class="g3-btn" data-g4="prev">← Назад</button><button type="button" class="g3-btn g3-primary" data-g4="next">Следующее →</button></div>';document.body.append(focusbar);
 function paintFocus(){if(!focusPanel)return;let cards=workoutCards(focusPanel),c=cards.find(c=>normalName(c)===focusName)||cards[0];if(!c){exitFocus();return}cards.forEach(x=>x.classList.toggle('g4-focused',x===c));focusbar.hidden=false;let i=cards.indexOf(c);$('#g4-focuscount').textContent=(i+1)+' / '+cards.length;$('[data-g4=prev]',focusbar).disabled=i===0;$('[data-g4=next]',focusbar).textContent=i===cards.length-1?'К списку ✓':'Следующее →'}
 const dialog=document.createElement('dialog');dialog.id='g4-dialog';dialog.setAttribute('aria-labelledby','g4-dialogtitle');dialog.innerHTML='<div class="g4-dialoghead"><h3 id="g4-dialogtitle"></h3><button type="button" class="g3-btn g511-circle" data-g4="close" aria-label="Закрыть"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="m6 6 12 12M18 6 6 18"/></svg></button></div><div id="g4-dialogbody"></div>';document.body.append(dialog);
-function openDialog(title,body){$('#g4-dialogtitle').textContent=title;$('#g4-dialogbody').innerHTML=body;if(!dialog.open)dialog.showModal()}
+function openDialog(title,body){$('#g4-dialogtitle').textContent=title;$('#g4-dialogbody').innerHTML=body;if(!dialog.open)dialog.showModal();dialog.scrollTop=0}
 let swapCard=null;
 function swapOptions(){
  if(!swapCard)return;
@@ -2576,8 +2605,24 @@ const all6=window.__enh.all;window.__enh.all=function(){all6();layoutProgress6()
 document.addEventListener('change',e=>{if(e.target.matches('.g3-muscle,.g3-weeks'))window.__enh.all();if(e.target.id==='g6-strength-ex'){$('#g6-strength').dataset.ex=e.target.value;layoutProgress6()}});document.addEventListener('click',e=>{if(e.target.closest('#g6-bodychart .g3-open'))profileTab6='body';if(e.target.closest('.g3-open[data-day=J]'))progressTab6='history';if(e.target.closest('[data-muscle]'))window.__enh.all();if(e.target.closest('#bnav button,.tabs button,.g3-open'))setTimeout(()=>{if(!$('#p-J').hidden)layoutProgress6();if(!$('#p-W').hidden)profile6()},0)});
 // keep activity and fixed overlays from hiding controls, even with virtual keyboard.
 let lastTopH6='',lastDockH6='',offsetsRo6=null,restObs6=null;
-function offsets6(){let r=document.documentElement,b=$('#restbar'),nav=$('.g4-focusnav'),top=$('.g4-focustop');if(b&&!restObs6){restObs6=new MutationObserver(offsets6);restObs6.observe(b,{attributes:true,attributeFilter:['hidden']})}let active=document.body.classList.contains('g4-workout');let dock=$('#g6-dock');if(active&&nav){if(!dock){dock=document.createElement('div');dock.id='g6-dock';focusbar.append(dock);dock.append(nav);if(offsetsRo6)offsetsRo6.observe(dock)}if(b&&b.parentElement!==dock)dock.prepend(b);if(b&&!b.hidden)dock.classList.add('resting');else dock.classList.remove('resting')}else if(b&&b.parentElement===dock){document.body.append(b)}const th=active&&top?Math.ceil(top.getBoundingClientRect().height)+'px':'0px',dh=active&&dock?Math.ceil(dock.getBoundingClientRect().height)+'px':'0px';if(th!==lastTopH6){lastTopH6=th;r.style.setProperty('--g6-top-h',th)}if(dh!==lastDockH6){lastDockH6=dh;r.style.setProperty('--g6-dock-h',dh)}}
+function offsets6(){let r=document.documentElement,b=$('#restbar'),nav=$('.g4-focusnav'),top=$('.g4-focustop');if(b&&!restObs6){restObs6=new MutationObserver(offsets6);restObs6.observe(b,{attributes:true,attributeFilter:['hidden']})}let active=document.body.classList.contains('g4-workout');let dock=$('#g6-dock');if(active&&nav){if(!dock){dock=document.createElement('div');dock.id='g6-dock';focusbar.append(dock);dock.append(nav);if(offsetsRo6)offsetsRo6.observe(dock)}if(b&&b.parentElement!==dock)dock.prepend(b);if(b&&!b.hidden)dock.classList.add('resting');else dock.classList.remove('resting')}else if(b&&b.parentElement===dock){document.body.append(b)}const th=active&&top?Math.ceil(top.getBoundingClientRect().height)+'px':'0px',dh=active&&dock?Math.ceil(dock.getBoundingClientRect().height)+'px':'0px';if(th!==lastTopH6){lastTopH6=th;r.style.setProperty('--g6-top-h',th)}if(dh!==lastDockH6){scheduleFieldCheck6();lastDockH6=dh;r.style.setProperty('--g6-dock-h',dh)}}
 if(typeof ResizeObserver==='function'){offsetsRo6=new ResizeObserver(offsets6);const topEl=$('.g4-focustop');if(topEl)offsetsRo6.observe(topEl)}
+// Recheck the focused field when the keyboard or the rest timer changes available space.
+function keepFieldVisible6(){
+ const field=document.activeElement;
+ if(!field?.matches('.g4-workout .setrow input')||dialog.open)return;
+ const view=window.visualViewport,offset=view?.offsetTop||0;
+ const top=Math.max(offset,$('.g4-focustop')?.getBoundingClientRect().bottom||0)+8;
+ const bottom=Math.min(offset+(view?.height||innerHeight),$('#g6-dock')?.getBoundingClientRect().top??innerHeight)-8;
+ const rect=field.getBoundingClientRect();
+ if(bottom-top<rect.height)return;
+ const delta=rect.top<top?rect.top-top:rect.bottom>bottom?rect.bottom-bottom:0;
+ if(delta)window.scrollBy({top:delta,behavior:'instant'});
+}
+function scheduleFieldCheck6(){requestAnimationFrame(keepFieldVisible6)}
+document.addEventListener('focusin',scheduleFieldCheck6);
+window.visualViewport?.addEventListener('resize',scheduleFieldCheck6);
+window.addEventListener('resize',scheduleFieldCheck6);
 const paintDock6=paintFocus;paintFocus=function(){paintDock6();offsets6()};const exitDock6=exitFocus;exitFocus=function(){exitDock6();offsets6()};window.addEventListener('resize',offsets6);window.visualViewport?.addEventListener('resize',offsets6);new MutationObserver(offsets6).observe(document.body,{attributes:true,attributeFilter:['class'],childList:true});
 
 window.addEventListener('load',()=>{A.store.retry().catch(()=>{});});nutrition();planTable();A.DAYS.HK2='Дом Б · икры и пресс';addSectionBackLinks6();A.renderAll();
